@@ -23,6 +23,7 @@ annotation class Phone(
     val message: String = "Invalid number format..",
     val region: Region,
     val format: Array<Format> = [Format.ANY],
+    val type: Array<PhoneType> = [PhoneType.ANY],
     val groups: Array<KClass<*>> = [],
     val payload: Array<KClass<out Payload>> = []
 )
