@@ -16,7 +16,7 @@ enum class PhoneType {
             phoneNumberType == PhoneNumberType.FIXED_LINE || phoneNumberType == PhoneNumberType.FIXED_LINE_OR_MOBILE
         TOLL_FREE -> // e.g. 080-123-4567, free for the caller(수신자부담전화, 免费电话)
             phoneNumberType == PhoneNumberType.TOLL_FREE
-        ANY -> // all types(모든형식, 所有形式)
+        ANY -> // all types(모든형식, 所有类型)
             true
     }
 }
