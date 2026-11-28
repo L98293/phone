@@ -22,7 +22,7 @@ import kotlin.reflect.KClass
 annotation class Phone(
     val message: String = "Invalid number format..",
     val region: Region,
-    val format: Format,
+    val format: Array<Format> = [Format.ANY],
     val groups: Array<KClass<*>> = [],
     val payload: Array<KClass<out Payload>> = []
 )

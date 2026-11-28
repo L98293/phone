@@ -7,12 +7,12 @@ import jakarta.validation.ConstraintValidatorContext
 class PhoneValidator: ConstraintValidator<Phone, String> {
 
     private lateinit var region: Region
-    private lateinit var format: Format
+    private lateinit var formats: Array<Format>
 
     override fun initialize(constraintAnnotation: Phone) {
 
         region = constraintAnnotation.region
-        format = constraintAnnotation.format
+        formats = constraintAnnotation.format
     }
 
     override fun isValid(
@@ -29,6 +29,6 @@ class PhoneValidator: ConstraintValidator<Phone, String> {
         phoneNumberUtil.isValidNumberForRegion(
             phoneNumber,
             region.code
-        ) && format.matches(phoneNumber.countryCodeSource)
+        ) && formats.any { it.matches(phoneNumber.countryCodeSource) }
     }.getOrDefault(false)
 }
