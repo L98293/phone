@@ -37,7 +37,7 @@ mavenPublishing {
     coordinates(
         groupId = "io.github.l98293",
         artifactId = "phone",
-        "2.2.0"
+        "3.0.0"
     )
 
     pom {
