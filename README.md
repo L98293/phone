@@ -1,56 +1,51 @@
-# How to use
-[![Maven Central](https://img.shields.io/maven-central/v/io.github.l98293/phone)](https://central.sonatype.com/artifact/io.github.l98293/phone)
-
+# @Phone
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.l98293/phone)](https://central.sonatype.com/artifact/io.github.l98293/phone)<br/>
+Kotlin/Java Bean Validation annotation for validating phone numbers with libphonenumber<br/>
 Supports Spring Boot 3.x.x and 4.x.x<br>
 
 ### Verified Versions
-Spring Boot: 3.5.16, 4.1.2<br>
-Java: 17, 21<br>
-Kotlin: 1.9.25, 2.3.21
+Java: 17, 21<br/>
+Kotlin: 1.9.25, 2.3.21<br/>
+Spring Boot: 3.5.16, 4.1.2
+
 ---
-## explain
-<details>
-<summary>한국어</summary>
-ISO 3166-1를 이용해서 해당 국가의 전화번호 형식의 유효성을 검증할 수 있는 어노테이션 입니다.
+## Overview
+[한국어 번역본](README.ko-kr.md)<br/>
+[中文翻译版](README.zh-cn.md)<br/>
 
-사용방법은 아래와 같습니다.
-
-@Phone을 선언 후 지역과 번호 형식을 지정하시면 됩니다. 한국을 예시로 들었을 때
-
-@Phone(region = Region.KR, format = Format.LOCAL)형태로 사용할 수 있습니다.
-
-
-번호 형식은 아래와 같습니다.
-
-```kotlin
-format = Format.PLUS // 국가코드 포함 (+82 10-1234-5678)
-format = Format.IDD // 국제전화 식별번호 포함 (001 82 10-1234-5678, 00700 82 10-1234-5678)
-format = Format.WITHOUT_PLUS // + 없이 국가코드 포함 (82 10-1234-5678)
-format = Format.LOCAL // 현지 번호 형식 (010-1234-5678)
-format = Format.ANY // 위 모든 경우 포함
-```
-
-하이픈(-)을 포함하거나, 포함하지 않는 경우에도 사용 가능합니다.
-</details>
-
-<details>
-<summary>English</summary>
 This is an annotation that validates phone number formats for the corresponding country using ISO 3166-1.
 Usage is as follows:
 
-Declare @Phone and specify the region and number format. Using South Korea as an example, it can be used in the form of @Phone(region = Region.KR, format = Format.LOCAL).
+Declare `@Phone` and specify the region. Optionally narrow the accepted number formats and phone types.
+Both `format` and `type` accept multiple values and default to `ANY`.
+
+```kotlin
+@Phone(region = Region.US)                                  // any format, any type
+@Phone(region = Region.US, format = [Format.LOCAL])         // local format only
+@Phone(region = Region.US, format = [Format.PLUS, Format.LOCAL], type = [PhoneType.TOLL_FREE])
+```
+
 The number formats are as follows (US examples):
 ```kotlin
-format = Format.PLUS         // Includes country code with + (+1 650-253-0000)
-format = Format.IDD          // Includes the international dialing prefix (011 1 650-253-0000)
-format = Format.WITHOUT_PLUS // Includes country code without + (1 650-253-0000)
-format = Format.LOCAL        // Local number format (650-253-0000)
-format = Format.ANY          // Covers all of the above cases
+Format.PLUS         // Includes country code with + (+1 650-253-0000)
+Format.IDD          // Includes the international dialing prefix (011 1 650-253-0000)
+Format.WITHOUT_PLUS // Includes country code without + (1 650-253-0000)
+Format.LOCAL        // Local number format (650-253-0000)
+Format.ANY          // Covers all of the above cases
 ```
+
+The phone types are as follows (US examples):
+```kotlin
+PhoneType.MOBILE     // Mobile number (650-253-0000)
+PhoneType.FIXED_LINE // Landline number (650-253-0000)
+PhoneType.TOLL_FREE  // Toll-free number (800-555-0199)
+PhoneType.ANY        // All types
+```
+In the US and Canada, mobile and landline numbers share the same ranges, so such numbers match both `MOBILE` and `FIXED_LINE`.<br/>
+Phone types are detected from libphonenumber metadata for each region. Only the number format is checked, not whether the number is in service.<br/>
 It also supports numbers with or without hyphens (-).
 
-Translate by Claude. If you find any issues with the translation, please let us know.
-</details>
+Translated by Claude and Grok. If you find any issues with the translation, please let us know.
 
 ---
 
@@ -62,7 +57,7 @@ repositories {
 }
 
 dependencies {
-    implementation("io.github.l98293:phone:2.2.0")
+    implementation("io.github.l98293:phone:3.0.0")
 }
 ```
 
@@ -73,7 +68,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'io.github.l98293:phone:2.2.0'
+    implementation 'io.github.l98293:phone:3.0.0'
 }
 ```
 
@@ -83,7 +78,7 @@ dependencies {
 <dependency>
     <groupId>io.github.l98293</groupId>
     <artifactId>phone</artifactId>
-    <version>2.2.0</version>
+    <version>3.0.0</version>
 </dependency>
 ```
 ---
@@ -91,11 +86,21 @@ dependencies {
 ### example
 ```kotlin
 @field:NotBlank
-@field:Phone(region = Region.KR, format = Format.LOCAL)
+@field:Phone(region = Region.KR, format = [Format.LOCAL], type = [PhoneType.MOBILE])
 val phone: String
 ```
+```java
+@NotBlank
+@Phone(region = Region.US, format = Format.PLUS)
+private String phone;
+```
+
+## Migrating from 2.x to 3.0.0
+`format` is now an array. In Kotlin, wrap the value in brackets:
 ```kotlin
-@field:NotBlank
-@field:Phone(region = Region.US, format = Format.PLUS)
-val phone: String
+// 2.x
+@Phone(region = Region.KR, format = Format.PLUS)
+// 3.0.0
+@Phone(region = Region.KR, format = [Format.PLUS])
 ```
+Java code does not need to change, because Java accepts a single value for an array attribute.

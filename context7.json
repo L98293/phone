@@ -1,0 +1,7 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "phone",
+  "description": "Kotlin/Java Bean Validation @Phone annotation for validating phone numbers by region, format, and type using libphonenumber",
+  "excludeFiles": ["README.ko-kr.md", "README.zh-cn.md"],
+  "excludeFolders": [".github"]
+}
